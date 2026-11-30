@@ -31,7 +31,7 @@
     if (isset($_POST['submit'])){
         $item_code = test_user_input($_POST['item_code']);
         $item_name = test_user_input($_POST['item_name']);
-        $item_price = test_user_input($_POST['item_price']);
+        $item_price = $_POST['item_price'];
         $item_unit = test_user_input($_POST['item_unit']);
 
         // kiểm tra mã hàng đã tồn tại chưa
