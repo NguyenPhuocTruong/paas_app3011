@@ -1,18 +1,18 @@
 <?php require_once("mysqlConnect.php") ?>
 
 <?php 
+    echo "<a href='index.php'>Trở về trang chủ</a>";
     // kiểm tra bảng đã tồn tại chưa
-    if ($mysqli->query("select 1 from b2305616_item limit 1") !== false) echo "<h2>Bảng đã tồn tại</h2>";
+    if ($mysqli->query("show tables like 'b2305616_item'")->num_rows == 1) echo "<h2>Bảng đã tồn tại</h2>";
     else {
-        if ($mysqli->query("
-            create table b2305616_item (
-                id int auto_increment primary_key,
-                item_code varchar(100) not null,
-                name varchar(200) not null,
-                price int not null,
-                unit varchar(100)
-            );
-        ") !== false) echo "<h2>Tạo bảng thành công</h2>";
-        else echo "<h2>Lỗi tạo bảng " . $mysqli->error . "</h2>";
+        $sql = "CREATE table paas_test_db.b2305616_item (
+                    id int auto_increment primary key, 
+                    item_code varchar(100) not null, 
+                    name varchar(200) not null, 
+                    price int not null, 
+                    unit varchar(100)
+                );";
+        if ($mysqli->query($sql) !== false) echo "<h2>Tạo bảng thành công</h2>";
+        else echo "<h2>Lỗi khi tạo bảng " . $mysqli->error . "</h2>";
     }
 ?>
