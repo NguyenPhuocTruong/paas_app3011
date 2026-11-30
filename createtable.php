@@ -7,7 +7,7 @@
     else {
         $sql = "CREATE table paas_test_db.b2305616_item (
                     id int auto_increment primary key, 
-                    item_code varchar(100) not null, 
+                    item_code varchar(100) not null unique, 
                     name varchar(200) not null, 
                     price int not null, 
                     unit varchar(100)
