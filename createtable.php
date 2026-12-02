@@ -1,7 +1,6 @@
 <?php require_once("mysqlConnect.php") ?>
 
 <?php 
-    echo "<a href='index.php'>Trở về trang chủ</a>";
     // kiểm tra bảng đã tồn tại chưa
     if ($mysqli->query("show tables like 'b2305616_item'")->num_rows == 1) echo "<h2>Bảng đã tồn tại</h2>";
     else {
@@ -15,4 +14,5 @@
         if ($mysqli->query($sql) !== false) echo "<h2>Tạo bảng thành công</h2>";
         else echo "<h2>Lỗi khi tạo bảng " . $mysqli->error . "</h2>";
     }
+    echo "<a href='index.php'>Quay về trang chủ</a>";
 ?>
